@@ -37,7 +37,7 @@ The `app.py` respectively the function predict() checks for a request body (in .
 
 
 
-### Authors
+## Authors
 
 This project has been built by team Hack3rz:
 
