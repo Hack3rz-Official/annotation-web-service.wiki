@@ -24,12 +24,14 @@ Regularily, the `Service Train` will be triggered to train the underlying predic
 ## annotation-services
 ...
 ## service-train
-
+The train service is responsible for training & switching models. The train service will be executed in an interval of 300 seconds. The service will check for each language if there is enough training data stored on the Mongo DB (batch size 100). If this is the case, the current model of each language (`python`, `java`, `kotlin`) will be fine-tuned with the database entries. If the improved model has a higher accuracy on the same test data as the current model (which is interacting with end users), then there will be a switch of the two models. The current model will be archived on the Mongo DB and the new one will be automatically used by the `service-predict` for future requests. 
 
 ## service-predict
-The service predict directory consists of three files. The _model_ directory, the _app.py_ file and the _tests.py_ file. The service is embedded in the flask web frame work such as the other services in this project. Furthermore, it is containerised as an individual docker file. 
 
-In the _model_ directory the current models are fetched from the Mongo-DB before the actual tr
+The service predict directory consists of two main files. The `app.py` file and the `tests.py` file. The service is embedded in the flask web frame work such as the other services in this project. Furthermore, it is containerised as an individual docker file. 
+
+The `app.py` respectively the function predict() checks for a request body (in .json format) and extracts the two variables `lang_name` and `tok_ids`. `lang_name` stores the name of the programming language as a string, whereas the array `tok_ids` stores all the token id's. These tokens were returned by the lexing function. The return value of the `predict()` is an array of `h_code_values`. These are the predicted classification of the SHModel and are responsible for the final colour of the returned source code to the end user. A model must be trained before the prediction function is called by an end-user. A newly invoked model, which has not been trained does not return anything meaningful. 
+
 ## web-api
 ...
 
