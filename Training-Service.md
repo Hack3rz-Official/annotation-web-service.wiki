@@ -7,13 +7,15 @@
 The Training Service has been built on top of the [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is responsible for    on the UZH responsible for training & switching models. The train service will be executed in an interval of 300 seconds. The service will check for each language if there is enough training data stored on the Mongo DB (batch size 100). If this is the case, the current model of each language (`python`, `java`, `kotlin`) will be fine-tuned with the database entries. If the improved model has a higher accuracy on the same test data as the current model (which is interacting with end users), then there will be a switch of the two models. The current model will be archived on the Mongo DB and the new one will be automatically used by the `service-predict` for future requests. 
 
 ## Technologies
-# Python 
+
+### Python 
 Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code this microservice in Python. Python is also considered Plus, it is very convenient for 
 
 The benefits of making Python the perfect solution for machine learning and AI-driven projects include simplicity and consistency, flexibility, access to powerful AI and machine learning (ML) libraries and frameworks, platform independence, and large communities.
 
  
-- **Flask**: When it comes to web development on Python, there are two frameworks that are widely used: Django and Flask. Django is older, more mature, and a little bit more popular. On GitHub, this framework has around 28k stars, 1.5k contributors, ~170 releases, and more than 11k forks. On StackOverflow, roughly 1.2% of questions asked in a given month are related to Django.
+### Flask
+When it comes to web development on Python, there are two frameworks that are widely used: Django and Flask. Django is older, more mature, and a little bit more popular. On GitHub, this framework has around 28k stars, 1.5k contributors, ~170 releases, and more than 11k forks. On StackOverflow, roughly 1.2% of questions asked in a given month are related to Django.
 
 Flask, although less popular, is not far behind. On GitHub, Flask has almost 30k stars, ~445 contributors, ~21 releases, and almost 10k forks. On StackOverflow, up to 0.2% of questions asked in a given month are related to Flask.
 
