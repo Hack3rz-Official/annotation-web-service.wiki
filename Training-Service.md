@@ -7,18 +7,28 @@
 The Training Service has been built on top of the [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is responsible for    on the UZH responsible for training & switching models. The train service will be executed in an interval of 300 seconds. The service will check for each language if there is enough training data stored on the Mongo DB (batch size 100). If this is the case, the current model of each language (`python`, `java`, `kotlin`) will be fine-tuned with the database entries. If the improved model has a higher accuracy on the same test data as the current model (which is interacting with end users), then there will be a switch of the two models. The current model will be archived on the Mongo DB and the new one will be automatically used by the `service-predict` for future requests. 
 
 ## Technologies
-| Sonar version | Plugin Version |
-|---|---|
-| **Language** | Python |
-| **Framework** | Flask |
+- **Python:** Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code this microservice in Python. Python is also considered Plus, it is very convenient for 
 
-Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code this microservice in Python. 
+The benefits of making Python the perfect solution for machine learning and AI-driven projects include simplicity and consistency, flexibility, access to powerful AI and machine learning (ML) libraries and frameworks, platform independence, and large communities.
+
+ 
+- **Flask**: When it comes to web development on Python, there are two frameworks that are widely used: Django and Flask. Django is older, more mature, and a little bit more popular. On GitHub, this framework has around 28k stars, 1.5k contributors, ~170 releases, and more than 11k forks. On StackOverflow, roughly 1.2% of questions asked in a given month are related to Django.
+
+Flask, although less popular, is not far behind. On GitHub, Flask has almost 30k stars, ~445 contributors, ~21 releases, and almost 10k forks. On StackOverflow, up to 0.2% of questions asked in a given month are related to Flask.
+
+Even though Django is older and having a slightly bigger community, Flask has its strengths. From the ground up, Flask was built with scalability and simplicity in mind. Flask applications are known for being lightweight, mainly when compared to their Django counterparts. Flask developers call it a microframework, where micro (as explained here) means that the goal is to keep the core simple but extensible. Flask won’t make many decisions for us, such as what database to use or what template engine to choose. Lastly, Flask also has extensive documentation that address everything that developers need to start.
+
+Being lightweight, easy to adopt, well-documented, and popular, Flask is a very good option for developing RESTful APIs.
+
+
 
 # Training Process
-| Sonar version | Plugin Version |
-|---|---|
-| 6.3+ | 3.+ |
-| 5.6 - 7.0 | 1.+ |
+
+
+1. Load data from database
+2. If more than training data batch size, then train
+3. ?train models
+4. ?Compute accuracy of new model and store better model on database
 
 
 ## Training Service ##
