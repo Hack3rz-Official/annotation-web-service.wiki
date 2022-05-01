@@ -26,7 +26,7 @@ Being lightweight, easy to adopt, well-documented, and popular, we have selected
 The Training Service repository consists of three main parts: 
 
 | Folder           |      Description      |
-|------------------|-------------:|
+|------------------|-------------|
 | src/blueprints   |  Flask uses a concept of blueprints for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. | 
 | src/models       |    centered   | 
 | src/repositories | right-aligned | 
