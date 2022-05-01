@@ -9,11 +9,8 @@ The Training Service has been built on top of the [UZH-ASE-AnnotationWS-BaseLear
 ## Technologies
 
 ### Python 
-Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code this microservice in Python. Python is also considered Plus, it is very convenient for 
+Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code the Training Service in Python. Secondly, with our choice on Python we strive to benefit from Python's access to powerful AI and machine learning (ML) libraries and frameworks, and large communities.
 
-The benefits of making Python the perfect solution for machine learning and AI-driven projects include simplicity and consistency, flexibility, access to powerful AI and machine learning (ML) libraries and frameworks, platform independence, and large communities.
-
- 
 ### Flask
 When it comes to web development on Python, there are two frameworks that are widely used: Django and Flask. Django is older, more mature, and a little bit more popular. On GitHub, this framework has around 28k stars, 1.5k contributors, ~170 releases, and more than 11k forks. On StackOverflow, roughly 1.2% of questions asked in a given month are related to Django.
 
@@ -23,7 +20,7 @@ Flask applications are known for being lightweight, mainly when compared to thei
 
 Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Training Service's RESTful API.
 
-### MongoDb
+### MongoDB
 
 
 
