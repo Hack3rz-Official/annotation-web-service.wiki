@@ -3,15 +3,19 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=training-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=training-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=training-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=training-service)
 
+## Description
+The Training Service has been built on top of the [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is responsible for    on the UZH responsible for training & switching models. The train service will be executed in an interval of 300 seconds. The service will check for each language if there is enough training data stored on the Mongo DB (batch size 100). If this is the case, the current model of each language (`python`, `java`, `kotlin`) will be fine-tuned with the database entries. If the improved model has a higher accuracy on the same test data as the current model (which is interacting with end users), then there will be a switch of the two models. The current model will be archived on the Mongo DB and the new one will be automatically used by the `service-predict` for future requests. 
 
-# Introduction
-The Training Service has been built on top of the [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner)  on the UZH responsible for training & switching models. The train service will be executed in an interval of 300 seconds. The service will check for each language if there is enough training data stored on the Mongo DB (batch size 100). If this is the case, the current model of each language (`python`, `java`, `kotlin`) will be fine-tuned with the database entries. If the improved model has a higher accuracy on the same test data as the current model (which is interacting with end users), then there will be a switch of the two models. The current model will be archived on the Mongo DB and the new one will be automatically used by the `service-predict` for future requests. 
-
-# Technologies
-
+## Technologies
+| **Language** | Python |
+| **Framework** | Flask |
+Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code this microservice in Python. 
 
 # Training Process
-
+| Sonar version | Plugin Version |
+|---|---|
+| 6.3+ | 3.+ |
+| 5.6 - 7.0 | 1.+ |
 
 
 ## Training Service ##
