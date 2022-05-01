@@ -21,12 +21,11 @@ Flask applications are known for being lightweight, mainly when compared to thei
 Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Training Service's RESTful API.
 
 ### MongoDB
-
+TODO
 
 
 # Training Process
-
-
+TODO
 1. Load data from database
 2. If more than training data batch size, then train
 3. ?train models
