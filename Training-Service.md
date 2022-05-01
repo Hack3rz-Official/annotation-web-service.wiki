@@ -23,13 +23,18 @@ Being lightweight, easy to adopt, well-documented, and popular, we have selected
 ### MongoDB
 
 ## Folder Structure
+The Training Service repository consists of three main parts: 
 
-| Folder   |      Description      |
-|----------|:-------------:|
-| col 1 is |  left-aligned | 
-| col 2 is |    centered   | 
-| col 3 is | right-aligned | 
+| Folder           |      Description      |
+|------------------|:-------------:|
+| src/blueprints   |  Flask uses a concept of blueprints for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. | 
+| src/models       |    centered   | 
+| src/repositories | right-aligned | 
+| src/services     | right-aligned | 
+| src/util         | right-aligned | 
+| test             | right-aligned | 
 
+Why this folder structure?
 
 ## Training Process
 TODO
