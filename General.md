@@ -1,3 +1,9 @@
+# API Design
+
+
+
+
+
 ### Introduction
 A syntax highlighting web service based on AI. Please read the [project instructions](https://seal-uzh.notion.site/Annotation-WebService-b9621a3b1b5943cba21ede82d2fcbfe3) for more details about all functionalities. 
 
