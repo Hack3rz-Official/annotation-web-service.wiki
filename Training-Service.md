@@ -21,15 +21,14 @@ Flask applications are known for being lightweight, mainly when compared to thei
 Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Training Service's RESTful API.
 
 ### MongoDB
-TODO
 
 ## Folder Structure
 
-| Tables   |      Are      |  Cool |
-|----------|:-------------:|------:|
-| col 1 is |  left-aligned | $1600 |
-| col 2 is |    centered   |   $12 |
-| col 3 is | right-aligned |    $1 |
+| Folder   |      Description      |
+|----------|:-------------:|
+| col 1 is |  left-aligned | 
+| col 2 is |    centered   | 
+| col 3 is | right-aligned | 
 
 
 ## Training Process
