@@ -21,22 +21,25 @@ Flask applications are known for being lightweight, mainly when compared to thei
 Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Training Service's RESTful API.
 
 ### MongoDB
+TODO
 
 ## Folder Structure
-The Training Service repository consists of three main parts: 
+The Training Service repository consists of three main parts namely the root files, the src folder and the test folder. 
 
 | Folder           |      Description      |
-|------------------|-------------|
-| src/blueprints   |  Flask uses a concept of blueprints for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. 
-
-lksadjf | 
-| src/models       |    centered   | 
-| src/repositories | right-aligned | 
+|------------------|-----------------------|
+| src/blueprints   |  Flask uses a concept of blueprints for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. | 
+| src/models       |    The model files in here are    | 
+| src/repositories |  the only channel you should use to update the database should be the repositories Repositories are classes or components that encapsulate the logic required to access data sources. They centralize common data access functionality, providing better maintainability and decoupling the infrastructure or technology used to access databases from the domain model layer. | 
 | src/services     | right-aligned | 
 | src/util         | right-aligned | 
 | test             | right-aligned | 
 
-Why this folder structure?
+We decided on 
+
+We used the concept of blueprints because . Probably GET
+
+stay consistent pattern especially with the Annotation Service. Simplicity to understand all of our microsversive because of similar folder structure
 
 ## Training Process
 TODO
@@ -50,6 +53,5 @@ WHY training batch 100?
 3. ?train models
 4. ?Compute accuracy of new model and store better model on database
 
-
-## API Documentation
-The API endpoints can be seen here: 
+## API Endpoints
+For simplicity reasons we provide a Swagger OpenAPI documentation which can be seen here: xx. Switch then to Training Service
