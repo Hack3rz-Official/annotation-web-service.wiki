@@ -6,7 +6,7 @@
 [Source Code](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/web-api)
 
 ## Description
-The Annotation Service has been built on top of [UZH-ASE-AnnotationWS-FormalModel](https://github.com/MEPalma/UZH-ASE-AnnotationWS-FormalModel). It is mainly responsible for ...
+TODO
 
 ## Technologies
 
