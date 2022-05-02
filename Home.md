@@ -20,6 +20,12 @@ Regularily, the `Service Train` will be triggered to train the underlying predic
 ## API Design and Documentation
 - Why this API design? Why Swagger?
 
+## CI/CD Pipeline
+TODO
+
+## Testing
+TODO
+
 ## Demo
 TODO (how to run demo)
 
