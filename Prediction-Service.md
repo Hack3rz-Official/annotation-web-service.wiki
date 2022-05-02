@@ -1,4 +1,4 @@
-## Descriptionn
+## Description
 
 The service predict directory consists of two main files. The `app.py` file and the `tests.py` file. The service is embedded in the flask web frame work such as the other services in this project. Furthermore, it is containerised as an individual docker file. 
 
