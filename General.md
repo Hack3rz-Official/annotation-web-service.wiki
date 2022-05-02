@@ -1,13 +1,7 @@
-# API Design
-
-
-
-
-
-### Introduction
+## Introduction
 A syntax highlighting web service based on AI. Please read the [project instructions](https://seal-uzh.notion.site/Annotation-WebService-b9621a3b1b5943cba21ede82d2fcbfe3) for more details about all functionalities. 
 
-### General Overview
+## General Overview
 
 The following illustration depicts the flow of the Annotation WebService.
 
@@ -20,8 +14,9 @@ After having called the `Web API` with code to be syntax highlighted, the follow
 
 Regularily, the `Service Train` will be triggered to train the underlying prediction models. First, it will load training data from the Training Database. Then, it will train the underlying prediction models with 80% of the data and validate the improved model with the remaining 20% of the data. If the loss is smaller on the new model than the old one, the new model will be saved. Every time the `Service Predict` is invoked, the new best model will be loaded and used for the prediction.
 
-## annotation-services
-...
+## API Design and Documentation
+- Why this API design? Why Swagger?
+
 
 ## service-predict
 
