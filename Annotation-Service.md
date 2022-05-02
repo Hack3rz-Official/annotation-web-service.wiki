@@ -1,5 +1,6 @@
-[![example workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/annotation-service-dockerhub.yml/badge.svg)](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/annotation-service-sonarcloud.yml)
-![example workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/annotation-service-dockerhub.yml/badge.svg)
+[![sonarcloud workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/annotation-service-dockerhub.yml/badge.svg)](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/annotation-service-sonarcloud.yml)
+[![dockerhub workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/annotation-service-dockerhub.yml/badge.svg)]
+(https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/annotation-service-dockerhub.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=annotation-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=annotation-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=annotation-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=annotation-service)
 
