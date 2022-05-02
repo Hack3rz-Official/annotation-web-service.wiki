@@ -1,0 +1,5 @@
+## Descriptionn
+
+The service predict directory consists of two main files. The `app.py` file and the `tests.py` file. The service is embedded in the flask web frame work such as the other services in this project. Furthermore, it is containerised as an individual docker file. 
+
+The `app.py` respectively the function predict() checks for a request body (in .json format) and extracts the two variables `lang_name` and `tok_ids`. `lang_name` stores the name of the programming language as a string, whereas the array `tok_ids` stores all the token id's. These tokens were returned by the lexing function. The return value of the `predict()` is an array of `h_code_values`. These are the predicted classification of the SHModel and are responsible for the final colour of the returned source code to the end user. A model must be trained before the prediction function is called by an end-user. A newly invoked model, which has not been trained does not return anything meaningful. 
