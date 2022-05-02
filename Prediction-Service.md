@@ -1,5 +1,50 @@
+![example workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/prediction-service-sonarcloud.yml/badge.svg)
+![example workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/prediction-service-dockerhub.yml/badge.svg)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=prediction-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=prediction-service)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=prediction-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=prediction-service)
+
 ## Description
 
 The service predict directory consists of two main files. The `app.py` file and the `tests.py` file. The service is embedded in the flask web frame work such as the other services in this project. Furthermore, it is containerised as an individual docker file. 
 
 The `app.py` respectively the function predict() checks for a request body (in .json format) and extracts the two variables `lang_name` and `tok_ids`. `lang_name` stores the name of the programming language as a string, whereas the array `tok_ids` stores all the token id's. These tokens were returned by the lexing function. The return value of the `predict()` is an array of `h_code_values`. These are the predicted classification of the SHModel and are responsible for the final colour of the returned source code to the end user. A model must be trained before the prediction function is called by an end-user. A newly invoked model, which has not been trained does not return anything meaningful. 
+
+
+## Technologies
+
+### Python 
+Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code the Training Service in Python. Secondly, with our choice on Python we strive to benefit from Python's access to powerful AI and machine learning (ML) libraries and frameworks, and large communities.
+
+### Flask
+When it comes to web development on Python, there are two frameworks that are widely used: Django and Flask. Django is older, more mature, and a little bit more popular. On GitHub, this framework has around 28k stars, 1.5k contributors, ~170 releases, and more than 11k forks. On StackOverflow, roughly 1.2% of questions asked in a given month are related to Django. Flask, although less popular, is not far behind. On GitHub, Flask has almost 30k stars, ~445 contributors, ~21 releases, and almost 10k forks. On StackOverflow, up to 0.2% of questions asked in a given month are related to Flask.
+
+Flask applications are known for being lightweight, mainly when compared to their Django counterparts. Flask developers call it a microframework, where micro means that the goal is to keep the core simple but extensible. It also has extensive documentation that address everything that developers need to start.
+
+Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Training Service's RESTful API.
+
+### MongoDB
+TODO
+
+## Folder Structure
+The Prediction Service repository consists of three main parts namely the root files, the src folder and the test folder. 
+
+| Folder           |      Description      |
+|------------------|-----------------------|
+| src/blueprints   |  Flask uses a concept of blueprints for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. | 
+| src/models       |  The model files in here are NOT Syntax Highlighting Models but object-relational mappers (ORMs). They are part of the Repository Pattern and are used to bridge the conceptual gap between the world of objects and domain modeling and the world of databases and relational algebra. | 
+| src/repositories | Repositories in here are classes or components that encapsulate the logic required to access data sources. They centralize common data access functionality, providing better maintainability and decoupling the infrastructure or technology used to access databases from the domain model layer. They are part of the Repository Pattern and are used as the only channel to update the database. | 
+| src/services     | The core of the Training Service. In here the actual training process is orchestrated | 
+| src/util         | Utility files like helper functions or files from the underlying UZH-ASE-AnnotationWS-BaseLearner | 
+| test             | The folder for unit or integration tests | 
+
+Our main motivation behind the folder structure above has been simplicity, i.e. we use a similar folder structure in all of our microservices, best practices, i.e. the repository pattern, and code extensibility, e.g. with blueprints our code stays easily adaptable or extendable.
+
+## Prediction Process
+TODO
+
+## API Endpoints
+For simplicity reasons we provide a Swagger OpenAPI documentation which can be seen here: xx. Switch then to Training Service
+
+
+## Sources
+- 
