@@ -3,8 +3,10 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=training-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=training-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=training-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=training-service)
 
+[Source Code](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/training-service)
+
 ## Description
-The Training Service has been built on top of the [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is mainly responsible for training the Syntax Highlighting Model provided by UZH. After having conducted a successful training with a Syntax Highlighting Model achieving a higher accuracy, it stores the Syntax Highlighting Model on our database where the Prediction Service can access it.
+The Training Service has been built on top of [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is mainly responsible for training the Syntax Highlighting Model provided by UZH-ASE-AnnotationWS-BaseLearner. After having conducted a successful training with a Syntax Highlighting Model achieving a higher accuracy, it stores the Syntax Highlighting Model on our database where the Prediction Service can access it.
 
 ## Technologies
 
@@ -27,13 +29,13 @@ The Training Service repository consists of three main parts namely the root fil
 | Folder           |      Description      |
 |------------------|-----------------------|
 | src/blueprints   |  Flask uses a concept of blueprints for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. | 
-| src/models       |    The model files in here are    | 
-| src/repositories |  the only channel you should use to update the database should be the repositories Repositories are classes or components that encapsulate the logic required to access data sources. They centralize common data access functionality, providing better maintainability and decoupling the infrastructure or technology used to access databases from the domain model layer. | 
-| src/services     | The core of the Training Service. In here  | 
-| src/util         | Utility files, such as  | 
-| test             | right-aligned | 
+| src/models       |  The model files in here are NOT Syntax Highlighting Models but object-relational mappers (ORMs). They are part of the Repository Pattern and are used to bridge the conceptual gap between the world of objects and domain modeling and the world of databases and relational algebra. | 
+| src/repositories | Repositories in here are classes or components that encapsulate the logic required to access data sources. They centralize common data access functionality, providing better maintainability and decoupling the infrastructure or technology used to access databases from the domain model layer. They are part of the Repository Pattern and are used as the only channel to update the database. | 
+| src/services     | The core of the Training Service. In here the actual training process is orchestrated | 
+| src/util         | Utility files like helper functions or files from the underlying UZH-ASE-AnnotationWS-BaseLearner | 
+| test             | The folder for unit or integration tests | 
 
-Our main motivation behind the folder structure above has been simplicity, i.e. we use a similar folder structure in all of our microservices, best practices, i.e. the repository pattern, and code extensibility (with blueprints, maybe GET for training data in future?).
+Our main motivation behind the folder structure above has been simplicity, i.e. we use a similar folder structure in all of our microservices, best practices, i.e. the repository pattern, and code extensibility, e.g. with blueprints our code stays easily adaptable or extendable.
 
 ## Training Process
 TODO
@@ -49,3 +51,8 @@ WHY training batch 100?
 
 ## API Endpoints
 For simplicity reasons we provide a Swagger OpenAPI documentation which can be seen here: xx. Switch then to Training Service
+
+
+## Sources
+- https://www.cosmicpython.com/book/chapter_02_repository.html
+- https://docs.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design
