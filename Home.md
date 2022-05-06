@@ -12,10 +12,22 @@ After having called the `Web API` with code to be syntax highlighted, the follow
 2. The `Web API` will then forward the `tok_ids` extracted from the lexed code to the `Service Predict` microservice where the syntax highlighting is beeing predicted. The predicted syntax highlighting will be returned to the `Web API`.
 3. Having received the predicted `h_code_values` the `Web API` will create a json file with the highlighted code which will be returned to the caller.
 
-Regularily, the `Service Train` will be triggered to train the underlying prediction models. First, it will load training data from the Training Database. Then, it will train the underlying prediction models with 80% of the data and validate the improved model with the remaining 20% of the data. If the loss is smaller on the new model than the old one, the new model will be saved. Every time the `Service Predict` is invoked, the new best model will be loaded and used for the prediction.
+Regularily, the `Service Train` will be triggered to train the underlying prediction models. First, it will load training data from the Training Database. Then, it will train the underlying prediction models with 80% of the data and validate the improved model with the remaining 20% of the data and the validation data saved on the db. If the loss is smaller on the new model than the old one, the new model will be saved. Every time the `Service Predict` is invoked, the new best model will be loaded and used for the prediction.
 
 ## Microservices
-- Name Microservices, why?
+* ### Training Service 
+The training service and the prediction service are following the same structure. Both services contain a source (src) and a test folder. Furthermore, the source folders are built identical with four subfolders: _blueprints_, _models_, _repositories_, _util_.
+
+The structure is chosen because of the recommendation flask. Flask used the concept of blueprints for making application components and supporting common patterns within an application. The structure is highly scalable since a Blueprint object works similarly to a Flask application object, but it is not actually an application. Rather it is a blueprint of how to construct or extend an application if needed. Even though, there is only one blueprint file called _training.py_, we have chosen this structure to easily extend the application for specific customer use cases. 
+
+The _models_ folder consists of two files: _model.py_ and _annotation.py_. The _model.py_ file contains the representation of an SHModel as a binary object, such that it can be stored on the mongo db while the _annotation.py_ file has two different classes implemented. The `AnnotationKey` class which is an object with the attribute _language_ and _lexingTokens_ and the `Annotation` class which has 7 attributes (_key_, _sourceCode_, _highlightingTokens_, _highlightingCode_, _trainedTime_, _validatedTime_ and _meta_).
+
+The _repositories_ folder consists again of two files: _model.py_ & _annotation.py_. Both files contains a class called `ModelRepository` respectively `AnnotationRepository`. These classes have implemented different methods to either fetch or modify data on the mongo db. These methods are called from various files on different occasions (e.g. from the _training.py_ file).
+
+The 
+
+The repositories
+
 
 ## API Design and Documentation
 - Why this API design? Why Swagger?
