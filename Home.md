@@ -25,7 +25,7 @@ The _models_ folder consists of two files: _model.py_ and _annotation.py_. The _
 The _repositories_ folder consists again of two files: _model.py_ & _annotation.py_. Both files contains a class called `ModelRepository` respectively `AnnotationRepository`. These classes have implemented different methods to either fetch or modify data on the mongo db. These methods are called from various files on different occasions (e.g. from the _training.py_ file).
 
 The _services_ folder consists of a single file called _training.py_. This contains the whole training process, which is responsible for the accuracy of the model in use (by the prediction service). In the following a brief overview of the training process chosen.
-The training process is built such that the _train_models_ function is initiated whenever there are enough data on the db to train. The minimum number of training data is defined via the `TRAINING_BATCH_SIZE` variable and can be modified depending on the customers needs.
+The training process is built such that the _train_models_ function is initiated whenever there are enough data on the db to train. The minimum number of training data is defined via the `TRAINING_BATCH_SIZE` variable and can be modified depending on the customers needs. Consequently, whenever the number of `TRAINING_BATCH_SIZE` entries is reached for a specific language the _train_models()_ function triggers the _improve_model()_ function. This function is fetching the most recent model from the db, stores the current accuracy of the model and starts the training process via the _train()_ function.  
 
 The repositories
 
