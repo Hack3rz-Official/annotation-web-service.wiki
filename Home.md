@@ -34,6 +34,11 @@ The training process is built such that the _train_models_ function is initiated
 
 Lastly, the _util_ folder consists of two files: _SHModelHelper.py_ and _ShModelUtils.py_. The _SHmodelHelper.py_ handles the interaction between an SHModel and the mongo db. There are two functions which converts the SHModel into a binary file (to store on db if needed) and vice versa (for training purposes). The third function is to fetch the path of a model depending on its programming language. The _SHModelUtils.py_ file was not modified by us but needed to access certain methods which are used for the prediction- and training-service. 
 
+* ### Code Fetcher 
+
+* ### Prediction Service 
+
+* ### Web API 
 
 The repositories
 
