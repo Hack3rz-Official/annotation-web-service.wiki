@@ -1,5 +1,5 @@
 ## Description
-The Training Service has been built on top of [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is mainly responsible for training the Syntax Highlighting Model provided by UZH-ASE-AnnotationWS-BaseLearner. After having conducted a successful training with a Syntax Highlighting Model achieving a higher accuracy, it stores the Syntax Highlighting Model on our database where the Prediction Service can access it.
+TODO
 
 ## Technologies
 
