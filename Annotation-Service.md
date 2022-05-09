@@ -3,7 +3,7 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=annotation-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=annotation-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=annotation-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=annotation-service)
 
-[Source Code](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/annotation-service)
+[Source Code for Annotation Service](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/annotation-service)
 
 ## Description
 The Annotation Service has been built on top of [UZH-ASE-AnnotationWS-FormalModel](https://github.com/MEPalma/UZH-ASE-AnnotationWS-FormalModel). It is mainly responsible for ...

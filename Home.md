@@ -1,50 +1,51 @@
 ## Introduction
-A syntax highlighting web service based on AI. Please read the [project instructions](https://seal-uzh.notion.site/Annotation-WebService-b9621a3b1b5943cba21ede82d2fcbfe3) for more details about all functionalities. 
+A syntax highlighting web service based on AI. Please read the [project instructions](https://seal-uzh.notion.site/Annotation-WebService-b9621a3b1b5943cba21ede82d2fcbfe3) written by UZH for more details about all requirements and functionalities. 
 
 ## General Overview
-
-The following illustration depicts the flow of the Annotation WebService.
+The following illustration depicts the general architecture of our Annotation WebService. It consists of two main flows namely the Syntax Highlighting Flow which is colored in red and the Training Flow colored in blue.
 
 ![Architecture](./architecture.png)
 
-After having called the `Web API` with code to be syntax highlighted, the following will be processed:
-1. The code will be lexed and highlighted. This is done by the `Service Annotate` microservice. The lexed code will be returned to the `Web API` whereas the highlighted code will be stored on the Training Database.
-2. The `Web API` will then forward the `tok_ids` extracted from the lexed code to the `Service Predict` microservice where the syntax highlighting is beeing predicted. The predicted syntax highlighting will be returned to the `Web API`.
-3. Having received the predicted `h_code_values` the `Web API` will create a json file with the highlighted code which will be returned to the caller.
+### Syntax Highlighting Flow
+The red Syntax Highlighting Flow will be executed after a user request and handles the syntax highlighting of code from the user request as input to the highlighted code as output:
+1. A user is requesting syntax highlighting with source code and its corresponding programming language.
+2. The source code is sent to the *Annotation Service* where it will be lexed and highlighted. The *Annotation Service* returns the lexed code to the *Web API* and stores the whole request in the database which will be later used for the Training Flow.
+3. After having received the lexed code from the *Annotataion Service* the *Web API* redirects it to the *Prediction Service* where first the current model needs to be loaded from the database.
+4. After having loaded the best syntax highlighting model from the database, the *Prediction Service* will return the predicted `h_code_values` to the *Web API*.
+5. Finally, the *Web API* transforms the `h_code_values` and the corresponding source code to a styled HTML which will be sent to the user as highlighted code.
 
-Regularily, the `Service Train` will be triggered to train the underlying prediction models. First, it will load training data from the Training Database. Then, it will train the underlying prediction models with 80% of the data and validate the improved model with the remaining 20% of the data and the validation data saved on the db. If the loss is smaller on the new model than the old one, the new model will be saved. Every time the `Service Predict` is invoked, the new best model will be loaded and used for the prediction.
+### Training Flow
+The blue Training Flow will automatically be triggered every 5 minutes and handles the training of the syntax highlighting models. The following steps will only be executed if there is enough training data on the database:
+1. The *Training Service* loads the currently best model, the training dataset and validation dataset from the database. Then, the currently best model will be finetuned on the training data.
+2. If the finetuned model does have a better accuracy on the same validation dataset as the currenntly best model, the *Training Service* will store the finetuned model as the new best model in the database and flag the training and validation dataset as used which will be considered during the next Training Flow. Otherwise, nothing will happen and the Training Flow will terminate.
 
 ## Microservices
-* ### Training Service 
-The training service and the prediction service are following the same structure. Both services contain a source (src) and a test folder. Furthermore, the source folders are built identically with four subfolders: _blueprints_, _models_, _repositories_, _util_.
+We decided on decomposing our project into microservices because we want to benefit from a reduced complexity and a more modular approach. Since performance is an essential requirement for the Annotation WebService, we have further been convinced to use microservices due to the property of scaling and monitoring each microservice individually.
 
-The structure is chosen because of the official flask recommendation. Flask uses the concept of blueprints for making application components and supporting common patterns within an application. The structure is highly scalable since a Blueprint object works similarly to a Flask application object, but it is not actually an application. Rather it is a blueprint of how to construct or extend an application if needed. Even though, there is only one blueprint file called _training.py_, we have chosen this structure to easily extend the application for specific customer use cases in the future. 
+We used the following core microservices:
+- [Web API](./Web-API.md): This is the main microservice which is responsible for the syntax highlighting and is expose to users.
+- [Annotation Service](./Annotation-Service.md): This microservice is responsible for the lexing and highlighting of the input code.
+- [Training Service](./Training-Service.md): This microservice is responsible for the training of the underlying syntax highlighting deep learning models.
+- [Prediction Service](./Prediction-Service.md): This microservice is responsible for the prediction of the syntax highlighting.
 
-The _models_ folder consists of two files: _model.py_ and _annotation.py_. The _model.py_ file contains the representation of an SHModel as a binary object, such that it can be stored on the mongo db while the _annotation.py_ file has two different classes implemented. The `AnnotationKey` class which is an object with the attribute _language_ and _lexingTokens_ and the `Annotation` class which has 7 attributes (_key_, _sourceCode_, _highlightingTokens_, _highlightingCode_, _trainedTime_, _validatedTime_ and _meta_). The `AnnotationKey` class is used to ensure that only new data is saved on the db if the combination of `language` & `lexingTokens` is unique. This is to prevent a potential overfit of the SHModel. Thus, whenever the training process is triggered the model will be trained with unique annotation objects. 
+Besides the above mentioned microservices, we also used the following components for utility purposes:
+- Database: We store training data and the trained models on a database.
+- Swagger UI: We use a Swagger UI to facilitate the API documentation of the microservices.
+- Demo Frontend: We use a demo frontend to show the functionality of the microservices.
 
-The _repositories_ folder consists again of two files: _model.py_ & _annotation.py_. Both files contain a class called `ModelRepository` respectively `AnnotationRepository`. These classes have implemented different methods to interact (e.g. fetch/modify data) with the mongo db. These methods are called from various files on different occasions (e.g. from the _training.py_ file).
+Not only the microservices, but also the utility components are running as Docker containers. The following picture summarizes all of our Docker containers and their dependencies. 
 
-The _services_ folder consists of a single file called _training.py_. This file contains the entire training process, which is responsible for the accuracy of the model in use (by the prediction service). In the following a brief overview of the training process:
-
-The training process is built such that the _train_models_ function is initiated whenever there are enough data on the db to train. The minimum number of training data is defined via the `TRAINING_BATCH_SIZE` variable and can be modified depending on the customers needs. Consequently, whenever the number of `TRAINING_BATCH_SIZE` entries is reached for a specific language the _train_models()_ function triggers the _improve_model()_ function. This function is fetching the most recent model from the db, stores the current accuracy of the model and starts the training process via the _train()_ function. After the _train()_ function the new accuracy is computed and compared to the current one. If the new accuracy is higher, then the model will be persisted in the current repository and saved on the db. The annotation entries (training and validation set) will be updated with a timestamp. If the new accuracy is not higher than the current one, the instantiated model will be discarded. The effective training process is designed as follows:
-* Set the model into fine-tune mode
-* The splitted training and target set will be shuffled 
-* The following variables are declared: `delta`=100, `epochs`=10, `error_convergence`=0.001
-* As long as `delta` > `error_convergence` the model will be trained via the _model.finetune_on()_ function and the error is measured and compared to the error of the sample before. If the difference (delta) between the two samples is smaller/equal to 0.001 than the training process will be exited.
-
-Lastly, the _util_ folder consists of two files: _SHModelHelper.py_ and _ShModelUtils.py_. The _SHmodelHelper.py_ handles the interaction between an SHModel and the mongo db. There are two functions which converts the SHModel into a binary file (to store on db if needed) and vice versa (for training purposes). The third function is to fetch the path of a model depending on its programming language. The _SHModelUtils.py_ file was not modified by us but needed to access certain methods which are used for the prediction- and training-service. 
-
-* ### Code Fetcher 
-
-* ### Prediction Service 
-
-* ### Web API 
-
-The repositories
-
+![Architecture](./containers.png)   
 
 ## API Design and Documentation
-- Why this API design? Why Swagger?
+RESTful APIs are the most commonly used APIs in the world of web services. They use Hypertext Transfer Protocol (HTTP) requests to create, read, update, and delete (CRUD) data. We decided on using a RESTful API because of our familiarity with it, scalability, and ability to handle various data types.
+
+As taught in the UZH course "Software Engineering Lab" as best practices, we determined to use versioning and nouns for the resources. Since this is version 1 of the Annotation WebService, all of our endpoints have the same common structure `HOST:PORT/api/v1/<noun as resource>` for example `localhost:8085/api/v1/training`.
+
+Moreover, we implemented a Swagger UI becuse we want to make the API documentation accessible in an interactive and easy to read way.
+
+## HTML as response type
+TODO, why?
 
 ## CI/CD Pipeline
 TODO

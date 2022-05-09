@@ -3,8 +3,9 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=prediction-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=prediction-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=prediction-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=prediction-service)
 
-## Description
+[Source Code for Prediction Service](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/prediction-service)
 
+## Description
 The service predict directory consists of two main files. The `app.py` file and the `tests.py` file. The service is embedded in the flask web frame work such as the other services in this project. Furthermore, it is containerised as an individual docker file. 
 
 The `app.py` respectively the function predict() checks for a request body (in .json format) and extracts the two variables `lang_name` and `tok_ids`. `lang_name` stores the name of the programming language as a string, whereas the array `tok_ids` stores all the token id's. These tokens were returned by the lexing function. The return value of the `predict()` is an array of `h_code_values`. These are the predicted classification of the SHModel and are responsible for the final colour of the returned source code to the end user. A model must be trained before the prediction function is called by an end-user. A newly invoked model, which has not been trained does not return anything meaningful. 
@@ -40,11 +41,38 @@ The Prediction Service repository consists of three main parts namely the root f
 Our main motivation behind the folder structure above has been simplicity, i.e. we use a similar folder structure in all of our microservices, best practices, i.e. the repository pattern, and code extensibility, e.g. with blueprints our code stays easily adaptable or extendable.
 
 ## Prediction Process
-TODO
+The Prediction Service is a wrapper around the underlying UZH-ASE-AnnotationWS-BaseLearner and only aggregates incoming data and passes it on to the prediction function placed on the provided `SHModel` object. Thus, the actual prediction process could be outsourced.
 
 ## API Endpoints
-For simplicity reasons we provide a Swagger OpenAPI documentation which can be seen here: xx. Switch then to Training Service
+The Prediction Service only has the following endpoint which one can predict the `h_code_value` classification of a given source code.
+
+```
+curl -X 'POST' \
+  'http://localhost:4000/api/v1/prediction' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "lang_name": "java",
+  "tok_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}'
+```
+
+Options for *lang_name* are `java`, `python3` or `kotlin`.
+
+For more documentation visit Swagger UI at http://localhost:8082
 
 
 ## Sources
-- 
+- https://www.cosmicpython.com/book/chapter_02_repository.html
+- https://docs.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design
