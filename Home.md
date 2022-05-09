@@ -29,7 +29,7 @@ We used the following core microservices:
 - [Prediction Service](./Prediction-Service.md): This microservice is responsible for the prediction of the syntax highlighting.
 
 Besides the above mentioned microservices, we also used the following components for utility purposes:
-- Database: We store training data and the trained models on a database.
+- [Database](./Database.md): We store training data and the trained models on a database.
 - Swagger UI: We use a Swagger UI to facilitate the API documentation of the microservices.
 - Demo Frontend: We use a demo frontend to show the functionality of the microservices.
 
