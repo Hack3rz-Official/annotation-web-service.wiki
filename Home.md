@@ -23,13 +23,14 @@ The blue Training Flow will automatically be triggered every 5 minutes and handl
 We decided on decomposing our project into microservices because we want to benefit from a reduced complexity and a more modular approach. Since performance is an essential requirement for the Annotation WebService, we have further been convinced to use microservices due to the property of scaling and monitoring each microservice individually.
 
 We used the following core microservices:
-- [Web API](./Web-API.md): This is the main microservice which is responsible for the syntax highlighting and is expose to users.
-- [Annotation Service](./Annotation-Service.md): This microservice is responsible for the lexing and highlighting of the input code.
-- [Training Service](./Training-Service.md): This microservice is responsible for the training of the underlying syntax highlighting deep learning models.
-- [Prediction Service](./Prediction-Service.md): This microservice is responsible for the prediction of the syntax highlighting.
+
+- [Web API](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Web-API): This is the main microservice which is responsible for the syntax highlighting and is expose to users.
+- [Annotation Service](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Annotation-Service): This microservice is responsible for the lexing and highlighting of the input code.
+- [Training Service](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Training-Service): This microservice is responsible for the training of the underlying syntax highlighting deep learning models.
+- [Prediction Service](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Prediction-Service): This microservice is responsible for the prediction of the syntax highlighting.
 
 Besides the above mentioned microservices, we also used the following components for utility purposes:
-- Database: We store training data and the trained models on a database.
+- [Database](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Database): We store training data and the trained models on a database.
 - Swagger UI: We use a Swagger UI to facilitate the API documentation of the microservices.
 - Demo Frontend: We use a demo frontend to show the functionality of the microservices.
 
