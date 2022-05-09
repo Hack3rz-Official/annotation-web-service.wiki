@@ -1,5 +1,7 @@
 [Source Code](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/demo-frontend)
 
+![Overview](./demo_overview.png)
+
 ## Description
 The purpose of this demo is to display the capabilities of our Annotation Web Service to potential clients. An intuitive user interface abstracts the technicalities away from the user and lets them experience our service with real-world examples from code repositories. The demo frontend itself is a microservice that is quickly setup and accessible as a Docker container along the other microservices.
 
@@ -24,6 +26,8 @@ Requests for highlighting a file can be sent seperately for each file or alterna
 
 ### Details & Edit
 Upon clicking a preview card, the selected code file is openened in a modal in which the user can inspect the file in detail. Editing of the file and changing the programming languages is also possible and allows the user to experiment with the highlighting service.
+
+![Detail](./demo_detail.png)
 
 ## Usage
 Upon starting the Docker containers, the Demo frontend is accessible at port :8080 (e.g. `localhost:8080`)
