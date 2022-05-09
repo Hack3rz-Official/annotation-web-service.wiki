@@ -27,18 +27,20 @@ Being lightweight, easy to adopt, well-documented, and popular, we have selected
 TODO
 
 ## Folder Structure
-The Prediction Service repository consists of three main parts namely the root files, the src folder and the test folder. 
+The Training Service and the Prediction Service are following the same structure. Both services contain a source (src) and a test folder:
 
 | Folder           |      Description      |
 |------------------|-----------------------|
-| src/blueprints   |  Flask uses a concept of blueprints for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. | 
+| src/controller   |  A controller is responsible for responding to requests made against an API endpoint. Currently, we only have the prediction controller which handle the `api/v1/prediction` request. | 
 | src/models       |  The model files in here are NOT Syntax Highlighting Models but object-relational mappers (ORMs). They are part of the Repository Pattern and are used to bridge the conceptual gap between the world of objects and domain modeling and the world of databases and relational algebra. | 
 | src/repositories | Repositories in here are classes or components that encapsulate the logic required to access data sources. They centralize common data access functionality, providing better maintainability and decoupling the infrastructure or technology used to access databases from the domain model layer. They are part of the Repository Pattern and are used as the only channel to update the database. | 
 | src/services     | The core of the Training Service. In here the actual training process is orchestrated | 
 | src/util         | Utility files like helper functions or files from the underlying UZH-ASE-AnnotationWS-BaseLearner | 
 | test             | The folder for unit or integration tests | 
+| app.py           | The entrypoint of the Flask application | 
+| config.py           | Config properties for local testing | 
 
-Our main motivation behind the folder structure above has been simplicity, i.e. we use a similar folder structure in all of our microservices, best practices, i.e. the repository pattern, and code extensibility, e.g. with blueprints our code stays easily adaptable or extendable.
+Our main motivation behind the folder structure above has been simplicity, i.e. we use a similar folder structure in all of our microservices, best practices, i.e. the repository pattern, and code extensibility, e.g. with the repository pattern our code stays easily adaptable or extendable.
 
 ## Prediction Process
 The Prediction Service is a wrapper around the underlying UZH-ASE-AnnotationWS-BaseLearner and only aggregates incoming data and passes it on to the prediction function placed on the provided `SHModel` object. Thus, the actual prediction process could be outsourced.
