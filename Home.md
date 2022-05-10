@@ -24,15 +24,15 @@ We decided on decomposing our project into microservices because we want to bene
 
 We used the following core microservices:
 
-- [Web API](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Web-API): This is the main microservice which is responsible for the syntax highlighting and is expose to users.
-- [Annotation Service](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Annotation-Service): This microservice is responsible for the lexing and highlighting of the input code.
-- [Training Service](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Training-Service): This microservice is responsible for the training of the underlying syntax highlighting deep learning models.
-- [Prediction Service](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Prediction-Service): This microservice is responsible for the prediction of the syntax highlighting.
+- [Web API](../Web-API): This is the main microservice which is responsible for the syntax highlighting and is expose to users.
+- [Annotation Service](../Annotation-Service): This microservice is responsible for the lexing and highlighting of the input code.
+- [Training Service](../Training-Service): This microservice is responsible for the training of the underlying syntax highlighting deep learning models.
+- [Prediction Service](../Prediction-Service): This microservice is responsible for the prediction of the syntax highlighting.
 
 Besides the above mentioned microservices, we also used the following components for utility purposes:
-- [Database](https://github.com/Hack3rz-Official/annotation-web-service/wiki/Database): We store training data and the trained models on a database.
+- [Database](../Database): We store training data and the trained models on a database.
 - Swagger UI: We use a Swagger UI to facilitate the API documentation of the microservices.
-- Demo Frontend: We use a demo frontend to show the functionality of the microservices.
+- [Demo Frontend](../Demo): We use a demo frontend to show the functionality of the microservices.
 
 Not only the microservices, but also the utility components are running as Docker containers. The following picture summarizes all of our Docker containers and their dependencies. 
 
