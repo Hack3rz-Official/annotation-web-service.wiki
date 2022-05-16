@@ -44,7 +44,7 @@ The training process is built such that the _train_models_ function is initiated
 * Set the model into fine-tune mode
 * The splitted training and target set will be shuffled 
 * The following variables are declared: `epochs`=10, `avg_epoch_losses`=[]
-* As long as `curr_avg_epoch_loss` <= `avg_epoch_losses[epoch-1]` the model will be trained via the _model.finetune_on()_ function and the average epoch loss is measured and compared to the average epoch loss of the _previous_ epoch. If `curr_avg_epoch_loss` > `avg_epoch_losses[epoch-1]` we break out of the _train()_ function.
+* As long as `curr_avg_epoch_loss` <= `avg_epoch_losses[epoch-1]` the model will be trained via the _model.finetune_on()_ function and the average epoch loss is measured and compared to the average epoch loss of the _previous_ epoch. If `curr_avg_epoch_loss` > `avg_epoch_losses[epoch-1]` we break out of the _train()_ function. The early stopping is implemented to prevent a potential overfitting and end the training process if there is no further loss reduction.
 
 The common variables for the training process are parametrised such that the model can be easily adapted to different use cases without refactoring the process. 
 
