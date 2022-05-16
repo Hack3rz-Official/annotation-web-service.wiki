@@ -46,6 +46,8 @@ The training process is built such that the _train_models_ function is initiated
 * The following variables are declared: `epochs`=10, `avg_epoch_losses`=[]
 * As long as `curr_avg_epoch_loss` <= `avg_epoch_losses[epoch-1]` the model will be trained via the _model.finetune_on()_ function and the average epoch loss is measured and compared to the average epoch loss of the _previous_ epoch. If `curr_avg_epoch_loss` > `avg_epoch_losses[epoch-1]` we break out of the _train()_ function.
 
+The common variables for the training process are parametrised such that the model can be easily adapted to different use cases without refactoring the process. 
+
 ## API Endpoints
 The Training Service only has the following endpoint which one can trigger the Training Flow manually:
 
