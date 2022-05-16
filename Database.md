@@ -29,6 +29,16 @@ Since the annotation data is only consumed by the Training Service as training d
 ### Models
 A model represents a trained Syntax Highlighting Model.
 
+```
+{
+        "_id" : ObjectId("628227b78747b4a9b34b1a59"),
+        "file" : ObjectId("628227b78747b4a9b34b1a57"),
+        "language" : "JAVA",
+        "createdTime" : ISODate("2022-05-16T10:30:15.866Z"),
+        "accuracy" : 0.939276236429433
+}
+```
+
 ## Sources
 - https://www.cosmicpython.com/book/chapter_02_repository.html
 - https://docs.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design
