@@ -26,16 +26,25 @@ Since the annotation data is only consumed by the Training Service as training d
 }
 ```
 
+```
+{
+    ...
+    "trainedTime" : ISODate("2022-05-16T10:30:15.885Z")
+    "validatedTime" : ISODate("2022-05-16T10:30:15.885Z")
+    ...
+}
+```
+
 ### Models
 A model represents a trained Syntax Highlighting Model.
 
 ```
 {
-        "_id" : ObjectId("628227b78747b4a9b34b1a59"),
-        "file" : ObjectId("628227b78747b4a9b34b1a57"),
-        "language" : "JAVA",
-        "createdTime" : ISODate("2022-05-16T10:30:15.866Z"),
-        "accuracy" : 0.939276236429433
+    "_id" : ObjectId("628227b78747b4a9b34b1a59"),
+    "file" : ObjectId("628227b78747b4a9b34b1a57"),
+    "language" : "JAVA",
+    "createdTime" : ISODate("2022-05-16T10:30:15.866Z"),
+    "accuracy" : 0.939276236429433
 }
 ```
 
