@@ -47,6 +47,7 @@ The training process is built such that the _train_models_ function is initiated
 * As long as `delta` > `error_convergence` the model will be trained via the _model.finetune_on()_ function and the error is measured and compared to the error of the sample before. If the difference (delta) between the two samples is smaller/equal to 0.001 than the training process will be exited.
 
 WHY TRAINING_BATCH_SIZE 100?
+WHY LAST THREE COMPARED TO CURRENT?
 
 ## API Endpoints
 The Training Service only has the following endpoint which one can trigger the Training Flow manually:
