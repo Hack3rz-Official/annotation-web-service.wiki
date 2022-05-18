@@ -1,5 +1,5 @@
 [![sonarcloud workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/web-api-service-dockerhub.yml/badge.svg)](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/web-api-service-sonarcloud.yml)
-[![dockerhub workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/web-api-service-dockerhub.yml/badge.svg)](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/web-api-service-dockerhub.yml)
+[![dockerhub workflow](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/web-api-service-sonarcloud.yml/badge.svg)](https://github.com/Hack3rz-Official/annotation-web-service/actions/workflows/web-api-service-dockerhub.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=web-api-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=web-api-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=web-api-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=web-api-service)
 
