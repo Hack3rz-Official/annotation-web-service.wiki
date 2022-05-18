@@ -6,11 +6,11 @@
 [Source Code for Web API](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/web-api)
 
 ## Description
-This Web API service acts as a gateway and is the central entry point of the Annotation Web Service through which each user request is processed.
+The Web API service acts as a gateway and is the central entry point of the Annotation Web Service through which each user request is processed.
 It communicates first with the [Annotation Service](./Annotation-Service) and consecutively with the [Prediction Service](./Prediction-Service) before it returns a styled HTML response to the client.
 
 It accepts a JSON object with a `code` property containing the request's code to be highlighted and the code's `language`
-(a more detailed description of the API can be found under [API Endpoints](./Web-API.md#API-Endpoints).
+(a more detailed description of the API can be found under [API Endpoints](./Web-API.md#API-Endpoints)).
 
 The request object is processed and then passed on the [Annotation Service](./Annotation-Service), which returns an array of lexing token objects.
 These are then mapped to an array `tok_ids` which are then used to make another call to the [Prediction Service](./Prediction-Service), together with the `language` to get the highlight code values back.
