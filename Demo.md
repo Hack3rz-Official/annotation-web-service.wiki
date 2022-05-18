@@ -14,8 +14,16 @@ We implemented the user interface with the [Vue](https://vuejs.org/) framework. 
 For quick scaffolding we leveraged the [Tailwind](https://tailwindcss.com/) framework in combination with UI components from the [DaisyUI](https://daisyui.com/) component library. Using these predefined components enabled us to quickly iterate between versions and smoothenend the developing experience.
 
 ## Folder Structure
-The project is organized following the recommened structures for Vue projects. 
+We followed recommended practices from the NestJs documentation while developing the Web API.
+The folder structure is as follows.
 
+| Folder               | Description                                                                                                                                                                                               |
+|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| src/views           | Folder where the main views can be found. Because the demo is a SPA, only one view (Home.vue) exists                                                       | 
+| src/components       | As usual in Vue projects, elements of the main layout as well as re-usable components are organized in this folder                                               | 
+| src/composables   | Helper scripts and JS files that can be imported in components are in this folder                                                                                                                             | 
+| src/stores          | All the pinia stores can be found in here | 
+| src/main.js         | Entry point for the Vue application                                                                                              
 ## Functionality
 
 ### Loading Files
