@@ -6,6 +6,7 @@
 The purpose of this demo is to display the capabilities of our Annotation Web Service to potential clients. An intuitive user interface abstracts the technicalities away from the user and lets them experience our service with real-world examples from code repositories. The demo frontend itself is a microservice that is quickly setup and accessible as a Docker container along the other microservices.
 
 ## Technologies
+The following sections describe the technologies used in the Demo Frontend and reasons for their usage.
 
 ### Vue 3
 We implemented the user interface with the [Vue](https://vuejs.org/) framework. This decision was driven by the prior experience with this technology and because it is well-fitted for implementing an interactive single-page application.

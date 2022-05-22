@@ -9,6 +9,7 @@
 The Training Service has been built on top of [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is mainly responsible for training the Syntax Highlighting Model provided by UZH-ASE-AnnotationWS-BaseLearner. After having conducted a successful training with a Syntax Highlighting Model achieving a higher accuracy (than the accuracy of the model in use), it stores the Syntax Highlighting Model on our database where the Prediction Service can access it.
 
 ## Technologies
+The following sections describe the technologies used in the Training Service and reasons for their usage.
 
 ### Python 
 Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code the Training Service in Python. Secondly, with our choice on Python we strive to benefit from Python's access to powerful AI & machine learning (ML) libraries, frameworks, and large communities.
@@ -20,8 +21,10 @@ Flask applications are known for being lightweight, mainly when compared to thei
 
 Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Training Service's RESTful API.
 
-### MongoDB
-MongoDB is a NOSQL database which is known for its easy & simple control over stored data and the provision for both horizontal and vertical scaling. It gives the provision to developers to store data in the databases as per the actual requirement of the application. This type of facility can not be achieved by traditional RDBMS databases and thus the team decided to go for this lightweight option. To interact with the NOSQL database, MongoEngine is used. MongoEngine is a Python library that acts as an Object Document Mapper. It was first released in 2015 as an open-source project and is built on top of PyMongo (official Python driver by MongoDB). MongoEngine allows to define a schema via classes for your document data. It will then map the documents into those classes and allows for any kind of manipulation. To interact with clearly defined objects documents convinced the team of MongoEngine over PyMongo (which returns mainly dictionaries). 
+### MongoEngine
+Bein able to interact with the MongoDB, MongoEngine is used. MongoEngine is a Python library that acts as an Object Document Mapper. It was first released in 2015 as an open-source project and is built on top of PyMongo (official Python driver by MongoDB). MongoEngine allows to define a schema via classes for your document data. It will then map the documents into those classes and allows for any kind of manipulation. To interact with clearly defined objects documents convinced the team of MongoEngine over PyMongo (which returns mainly dictionaries).
+
+The team decided on using MongoEngine because it seemed to be the most popular and easy to use library for MongoDB interactions in Python. Plus, it is easy to learn as well as easy to use and facilitated the development of the Training Service.
 
 ## Folder Structure
 The Training Service and the Prediction Service are following the same structure. Both services contain a source (src) and a test folder:
@@ -40,13 +43,37 @@ The Training Service and the Prediction Service are following the same structure
 Our main motivation behind the folder structure above has been simplicity, i.e. we use a similar folder structure in all of our microservices, best practices, i.e. the repository pattern, and code extensibility, e.g. with the repository pattern our code stays easily adaptable or extendable.
 
 ## Training Process
-The training process is built such that the _train_models_ function is initiated whenever there are enough data on the db to train. The minimum number of training data is defined via the `TRAINING_BATCH_SIZE` variable and can be modified depending on the customers needs. Consequently, whenever the number of `TRAINING_BATCH_SIZE` entries is reached for a specific language the _train_models()_ function triggers the _improve_model()_ function. We decided to start with a `TRAINING_BATCH_SIZE` of (at least) 100, since this lead to significant improvements of the model accuracy in our internal tests. This function is fetching the most recent model from the db, stores the current accuracy of the model and starts the training process via the _train()_ function. After the _train()_ function the new accuracy is computed and compared to the current one. If the new accuracy is higher, then the model will be persisted in the current repository and saved on the db. The annotation entries (training and validation set) will be updated with a timestamp. If the new accuracy is not higher than the current one, the instantiated model will be discarded. The effective training process is designed as follows:
-* Set the model into fine-tune mode
-* The splitted training and target set will be shuffled 
-* The following variables are declared: `epochs`=10, `avg_epoch_losses`=[]
-* As long as `curr_avg_epoch_loss` <= `avg_epoch_losses[epoch-1]` the model will be trained via the _model.finetune_on()_ function and the average epoch loss is measured and compared to the average epoch loss of the _previous_ epoch. If `curr_avg_epoch_loss` > `avg_epoch_losses[epoch-1]` we break out of the _train()_ function. The early stopping is implemented to prevent a potential overfitting and end the training process if there is no further loss reduction.
+Meeting the requirement of constantly improving the accuracy of our Annotation Web Service, we decided on running the training process every 5 minute as cron job.
 
-The common variables for the training process are parametrised such that the model can be easily adapted to different use cases without refactoring the process. 
+### General Overview
+The training process starts by loading the currently best Syntax Highlighting Model, unused training data and previous validation data from the database. Before training respectively finetuning the Syntax Highlighting Model, the unused training data will be split into training and validation data. The training data will then be used to finetune the model and the validation data will be put aside for the validation.
+
+![Overview](./training-process.png)
+
+Having finetuned the Syntax Highlighting Model its new accuracy will be evaluated by using all previous validation data plus the validation data from the current training process. By that, we make sure to stay in the commonly used and proven ratio of 80% training data to 20% validation data.
+
+If the finetuned model does have a better accuracy, the *Training Service* will store the finetuned model as the new best model to the database and flag the training and validation dataset as used. Otherwise, nothing will happen and the training process will terminate.
+
+### Avoiding Overfit
+The training process is designed to avoid overfitting. This is done by ensuring that the training data is not used for training more than once. Therefore, we only store training data with a unique combination of `language` & `lexingTokens`.
+
+By strictly separating the training data from the validation data, we further strive to avoid overfitting.
+
+We further implemented an early stopping mechanism to prevent overfitting. In the _train()_ function which will finetune the Syntax Highlighting Model, we only proceed as long as `curr_avg_epoch_loss` <= `avg_epoch_losses[epoch-1]`, meaning aas long as the current epoch loss is less than or equal to the previous epoch loss.
+
+### Technical Details
+The training process is built such that the _train_models_ function is only initiated when there are enough data on the MongoDB to train. The minimum number of training data is defined via the `TRAINING_BATCH_SIZE` variable and can be modified depending on the customers needs. We decided to start with a `TRAINING_BATCH_SIZE` of (at least) 100, since this lead to significant improvements of the model accuracy in our internal tests.
+
+Having surpassed the minimum number of training data, the _improve_model()_ function function is preprocessing the training and validataion data by converting it to numpy arrays.  It is then fetching the most recent model from the MongoDB, stores the current accuracy in-memory and starts the finetunning with the training data via the _train()_ function.
+
+After the _train()_ function the new accuracy is computed and compared to the current one. If the new accuracy is higher, then the model will be persisted in the current repository and saved on the MongoDB. The annotation entries (training and validation data) will be updated with a timestamp. If the new accuracy is not higher than the current one, the instantiated model will be discarded.
+
+The effective finetuning process in the _train()_ function is designed as follows:
+* Set the model into finetune mode
+* Finetune for at least 10 epochs with newly shuffled training data in each epoch and compute the `avg_epoch_loss` at the end.
+* Exit earlier if the `avg_epoch_loss` has not improved compared to the previous epoch.
+
+All common variables for the training process are parametrised such that the model can be easily adapted to different use cases without refactoring the process.
 
 ## API Endpoints
 The Training Service only has the following endpoint which one can trigger the Training Flow manually:
@@ -64,7 +91,3 @@ curl -X 'PUT' \
 Options for *model* are `all`, `java`, `python3` or `kotlin`.
 
 For more documentation visit Swagger UI at http://localhost:8082
-
-## Sources
-- https://www.cosmicpython.com/book/chapter_02_repository.html
-- https://docs.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design

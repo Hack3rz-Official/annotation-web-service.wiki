@@ -1,5 +1,9 @@
 ## Introduction
-A syntax highlighting web service based on AI. Please read the [project instructions](https://seal-uzh.notion.site/Annotation-WebService-b9621a3b1b5943cba21ede82d2fcbfe3) written by UZH for more details about all requirements and functionalities. 
+A syntax highlighting web service based on AI. It enables online vendors to efficiently provide better syntax highlighting for their users in a fast way. Its main advantage compared to existing syntax highlighting services is that it does not only work for correct and complete code but is also highly effective for incorrect or incomplete code.
+
+Currently, our Annotation WebService supports Python3, Java, and Kotlin.
+
+Please read the [project instructions](https://seal-uzh.notion.site/Annotation-WebService-b9621a3b1b5943cba21ede82d2fcbfe3) written by UZH for more details about all requirements and functionalities.
 
 ## General Overview
 The following illustration depicts the general architecture of our Annotation WebService. It consists of two main flows namely the Syntax Highlighting Flow which is colored in red and the Training Flow colored in blue.
@@ -24,19 +28,19 @@ We decided on decomposing our project into microservices because we want to bene
 
 We used the following core microservices:
 
-- [Web API](./Web-API): This is the main microservice which is responsible for the syntax highlighting and is expose to users.
+- [Web API](./Web-API): This is the main microservice which is responsible for the syntax highlighting and is exposed to users.
 - [Annotation Service](./Annotation-Service): This microservice is responsible for the lexing and highlighting of the input code.
 - [Training Service](./Training-Service): This microservice is responsible for the training of the underlying syntax highlighting deep learning models.
 - [Prediction Service](./Prediction-Service): This microservice is responsible for the prediction of the syntax highlighting.
 
-Besides the above mentioned microservices, we also used the following components for utility purposes:
-- [Database](./Database): We store training data and the trained models on a database.
-- Swagger UI: We use a Swagger UI to facilitate the API documentation of the microservices.
+Supporting the above mentioned microservices, we also used the following components:
+- [Database](./Database): We store training data and trained models on a database.
+- Swagger UI: We use a Swagger UI to facilitate the API documentation of our microservices.
 - [Demo Frontend](./Demo): We use a demo frontend to show the functionality of the microservices.
 
-Not only the microservices, but also the utility components are running as Docker containers. The following picture summarizes all of our Docker containers and their dependencies. 
+Not only the microservices, but also those utility components are running as Docker containers. The following picture summarizes all of our Docker containers and their dependencies.
 
-![Architecture](./containers.png)   
+![Architecture](./containers.png)
 
 ## API Design and Documentation
 RESTful APIs are the most commonly used APIs in the world of web services. They use Hypertext Transfer Protocol (HTTP) requests to create, read, update, and delete (CRUD) data. We decided on using a RESTful API because of our familiarity with it, scalability, and ability to handle various data types.
@@ -53,6 +57,9 @@ TODO
 
 ## Testing
 TODO
+
+## Code Documentation
+TODO (Google Style guide, why?)
 
 ## Demo
 TODO (how to run demo)

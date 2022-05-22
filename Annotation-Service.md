@@ -9,6 +9,7 @@
 The Annotation Service has been built on top of [UZH-ASE-AnnotationWS-FormalModel](https://github.com/MEPalma/UZH-ASE-AnnotationWS-FormalModel). It is mainly responsible for ...
 
 ## Technologies
+The following sections describe the technologies used in the Annotation Service and reasons for their usage.
 
 ### Java 
 Since the underlying UZH-ASE-AnnotationWS-FormalModel is written in Java we also decided to code the Annotation Service in Java. 

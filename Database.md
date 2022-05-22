@@ -1,10 +1,11 @@
 ## Description
-TODO
+Developing the Annotation WebService, a database is a critical part. It is used to store training data and trained models. In our application the Annotation Service, Prediction Service, and Training Service interact with the database. The following parts will help you to understand the architecture of the database and how it is used.
 
 ## Technologies
+The following sections describe the technologies used for the Database and reasons for their usage.
 
 ### MongoDB 
-TODO, why?
+MongoDB is a NOSQL database which is known for its easy & simple control over stored data and the provision for both horizontal and vertical scaling. It gives the provision to developers to store data in the databases as per the actual requirement of the application. This type of facility can not be achieved by traditional RDBMS databases and thus the team decided to go for this lightweight option.
 
 ## Collections
 For the Annotation WebService we use the following two different collections in our database.
@@ -26,11 +27,13 @@ Since the annotation data is only consumed by the Training Service as training d
 }
 ```
 
+After a successful training achieving a model with a higher accuracy, the Training Service will update the used training data with the following fields:
 ```
 {
     ...
-    "trainedTime" : ISODate("2022-05-16T10:30:15.885Z")
-    "validatedTime" : ISODate("2022-05-16T10:30:15.885Z")
+    "trainedTime" : ISODate("2022-05-16T10:30:15.885Z") # if used for training
+    # OR
+    "validatedTime" : ISODate("2022-05-16T10:30:15.885Z") # if used for validation
     ...
 }
 ```
@@ -44,10 +47,8 @@ A model represents a trained Syntax Highlighting Model.
     "file" : ObjectId("628227b78747b4a9b34b1a57"),
     "language" : "JAVA",
     "createdTime" : ISODate("2022-05-16T10:30:15.866Z"),
-    "accuracy" : 0.939276236429433
+    "accuracy" : 0.939276236429433,
+    "trainingDataAmount" : 160,
+    "validationDataAmount" : 40
 }
 ```
-
-## Sources
-- https://www.cosmicpython.com/book/chapter_02_repository.html
-- https://docs.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design
