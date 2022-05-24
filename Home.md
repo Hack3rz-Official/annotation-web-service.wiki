@@ -87,6 +87,14 @@ We draw the following conclusions:
 
 ![Benchmark Performance](./aws_perf_mixed.png)
 
+We furthermore tested how our application deals with multiple concurrent requests, as it is a realistic use case that multiple users want to highlight their code simultaneously. We performed our tests in the following way: We measured the time it takes to process a bundle of benchmark files from our demo frontend (100 small, resp. 50 large Java files). Each run was performed 10 times with an increasing limit of concurrent requests (ranging from 1 to 10). The results can be seen in the graphic below. Please note that limiting factors of our frontent application for sending requests can not be ruled out, nevertheless the tests should provide an idea of the performance gains.
+
+Regarding concurrency we draw the following conclusions:
+- Our service can handle multiple simultaneous requests.
+- The improvement effect diminished at around 6 concurrent requests.
+
+![Concurrency Analysis](./aws_concurrency_analysis.png)
+
 
 ## Authors
 
