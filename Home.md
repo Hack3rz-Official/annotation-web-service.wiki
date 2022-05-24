@@ -52,6 +52,13 @@ Moreover, we implemented a Swagger UI becuse we want to make the API documentati
 ## HTML as response type
 Our service returns a styled HTML snippet as a response. With this format we follow standard practice of web-based style highlighting services. Additionally, we want to provide the highest level of convenience to the users of our service, which is guaranteed by providing a response format that does not require further processing.
 
+## Challenges
+TODO
+
+### No Downtime During Training
+TODO
+
+
 ## CI/CD Pipeline
 TODO
 
