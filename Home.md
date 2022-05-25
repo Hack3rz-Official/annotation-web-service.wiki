@@ -65,11 +65,14 @@ TODO
 TODO
 
 
-## CI/CD Pipeline
-TODO
+## CI Pipeline and Testing
+We set up GitHub Actions/Workflows for each of our project within the repository.
+The tests were ran locally, to make sure that code changes did not break the respective service first. Whenever we completed working on a specific feature branch which was ready to be merged into our development branch, we created a pull request. 
+A pull request triggers one of our actions, which runs the tests (with coverage) and SonarCloud.
+Within SonarCloud, there are Quality Gates defined, which are based on different measures (e.g., lines of code covered by tests, bugs introduced, etc.), which need to be below or above a specified value to pass the Quality Gate. For each pull request, the SonarCloud bot directly comments inside the pull request whether the pull request passes the Quality Gate or not, and the measures together with a grade (e.g., `A` for everything is okay, passing).
+The changes based on the pull request were then reviewed. If there was something that needed to be changed, we made those changes before merging the pull request into the development branch. Otherwise, if the pull request was passing the Quality Gate, it was merged into our development branch.
 
-## Testing
-TODO
+To create a versioned docker image (release), a commit can be tagged on GitHub with a release version (e.g., `v1.2.3`). This also triggers a GitHub action which creates a new versioned image and releases it on Docker Hub.
 
 ## Code Documentation
 TODO (Google Style guide, why?)
