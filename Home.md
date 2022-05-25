@@ -74,6 +74,13 @@ The changes based on the pull request were then reviewed. If there was something
 
 To create a versioned docker image (release), a commit can be tagged on GitHub with a release version (e.g., `v1.2.3`). This also triggers a GitHub action which creates a new versioned image and releases it on Docker Hub.
 
+### Testing
+For each service, we set up tests according to the specific language and frameworks used.
+For the Java based service, we used [JUnit](https://junit.org/junit4/) to write unit tests. For the Python based services (training and prediction service) we used [unittest](https://docs.python.org/3/library/unittest.html) and wrote unit tests and integration tests. Finally, for the web-api service, we used [Jest](https://jestjs.io).
+These tests were ran both locally and as part of our GitHub workflows, to make sure that code changes were not breaking the services and pull requests could be merged into our development branch.
+
+We also used [k6](https://k6.io) for load-testing. The script can be found within this repository in the [load-tester](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/load-tester) sub-folder. It can be used to define multiple stages and specify a duration and amount of concurrent requests each. We used this to see how the service behaves under load and whether we needed to make changes to improve performance. It also allowed us to analyze the different services' response times and identify potential bottlenecks. 
+
 ## Code Documentation
 TODO (Google Style guide, why?)
 
