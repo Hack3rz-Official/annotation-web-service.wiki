@@ -1,5 +1,3 @@
-# Project Organization
-
 After the envisioning, we agreed upon the below depicted timeline. Overall, we sticked to this plan. Some user stories were shifted between the sprints depending on the learnings the team made during the sprints. During our planning, we focused on parallelism of the tasks, since the team consists of five developers. Furthermore, we planned to tackle the difficult tasks as early as possible and included some buffer zones. 
 
 ![Screenshot 2022-05-24 at 16 56 34](https://user-images.githubusercontent.com/37104494/170067269-1b298aed-91e7-44ba-a6de-e5b69f759f1a.png)
