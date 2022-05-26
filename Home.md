@@ -88,7 +88,8 @@ TODO (Google Style guide, why?)
 A frontend application for testing our service with real source code files is part of this project and available at port :80. Please refer to the [Demo Wiki](./Demo) for detailed instructions.
 
 ## Performance Analysis
-The processing speed and the throughput capacity of our service is of crucial importance in order to provide a useful and reliable service to our clients. We created an analysis of our service's performance with benchmark files and averaged the results over multiple test runs. The results can be seen in the table below:
+The processing speed and the throughput capacity of our service is of crucial importance in order to provide a useful and reliable service to our clients. We created a local analysis of our service's performance with benchmark files and averaged the results over multiple test runs. Hardware used for the performance Analysis: MacBook Pro (2021), Apple M1 Pro chip, 16GB RAM
+The results can be seen in the table below:
 
 | Language | File size | Avg (ms) | Median (ms) |
 | -------- | --------- | -----------: | ----------: |
