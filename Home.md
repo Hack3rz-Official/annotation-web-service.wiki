@@ -47,13 +47,15 @@ RESTful APIs are the most commonly used APIs in the world of web services. They 
 
 As taught in the UZH course "Software Engineering Lab" as best practices, we determined to use versioning and nouns for the resources. Since this is version 1 of the Annotation WebService, all of our endpoints have the same common structure `HOST:PORT/api/v1/<noun as resource>` for example `localhost:8085/api/v1/training`.
 
-Moreover, we implemented a Swagger UI becuse we want to make the API documentation accessible in an interactive and easy to read way.
+Moreover, we implemented a Swagger UI because we want to make the API documentation accessible in an interactive and easy to read way.
 
 ## HTML as response type
 Our service returns a styled HTML snippet as a response. With this format we follow standard practice of web-based style highlighting services. Additionally, we want to provide the highest level of convenience to the users of our service, which is guaranteed by providing a response format that does not require further processing.
 
 ## Challenges
-TODO
+Throughout this project we faced a number of challenges that are described below.
+
+### Interplay between Docker and Azure Cloud Functions
 
 ### No Downtime During Training
 TODO
