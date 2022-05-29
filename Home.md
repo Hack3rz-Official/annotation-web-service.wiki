@@ -1,7 +1,7 @@
 Welcome to the annotation-web-service wiki! 👋
 
 ## Introduction
-Annotation-Web-Service (AWS) is a syntax highlighting web service based on a deep learning model. It enables online vendors to efficiently provide better syntax highlighting for their users in a fast way. Its main advantage compared to existing syntax highlighting services is that it does not only work for correct and complete code but also provides highlighting for incorrect or incomplete code. Furthermore, the accuracy of the model will increase the more the service is used.
+Annotation-Web-Service (AWS) is a syntax highlighting web service based on a [deep learning (DL) model](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It enables online vendors to efficiently provide better syntax highlighting for their users in a fast way. Its main advantage compared to existing syntax highlighting services is that it does not only work for correct and complete code but also provides highlighting for incorrect or incomplete code. Furthermore, the accuracy of the model will increase the more the service is used.
 
 Currently, our Annotation WebService supports Python3, Java, and Kotlin.
 
