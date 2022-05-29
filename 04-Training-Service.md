@@ -48,8 +48,6 @@ Meeting the requirement of constantly improving the accuracy of our Annotation W
 ### General Overview
 The training process starts by loading the currently best Syntax Highlighting Model, unused training data and previous validation data from the database. Before training respectively finetuning the Syntax Highlighting Model, the unused training data will be split into training and validation data. The training data will then be used to finetune the model and the validation data will be put aside for the validation.
 
-![Overview](./training-process.png)
-
 Having finetuned the Syntax Highlighting Model its new accuracy will be evaluated by using all previous validation data plus the validation data from the current training process. By that, we make sure to stay in the commonly used and proven ratio of 80% training data to 20% validation data.
 
 If the finetuned model does have a better accuracy, the *Training Service* will store the finetuned model as the new best model to the database and flag the training and validation dataset as used. Otherwise, nothing will happen and the training process will terminate.

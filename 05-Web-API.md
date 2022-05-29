@@ -47,6 +47,20 @@ The folder structure is as follows.
 
 ## API Endpoints
 For simplicity reasons we provide a Swagger OpenAPI documentation which can be accessed here: http://localhost:8082/. Make sure to select "Web API" in the top right dropdown. The specification for this service can be found in the [`openapi.json`](https://github.com/Hack3rz-Official/annotation-web-service/blob/develop/web-api/openapi.json) file. 
+The Web API only has the following endpoint which one can request syntax highlighted code.
+
+```
+curl -X 'POST' \
+  'http://localhost:8081/api/v1/highlight' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "language": "java",
+  "code": "public class Test { public void test() { System.out.println(\"Hello World\"); } }"
+}'
+```
+
+For more documentation visit Swagger UI at http://localhost:8082
 
 ## Sources
 - https://nestjs.com

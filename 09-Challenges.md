@@ -23,4 +23,16 @@ Another bottleneck that we identified was the persisting of the annotations to t
 Another performance bottleneck was the usage of development flask servers for the prediction service. After upgrading to production grade servers we noticed a performance boost of 20-30ms per request. Furthermore, the production servers allowed us to activate multi-threading for flask web servers. As a result, the flask servers could handle more requests in parallel which further improved the performance of the application.
 
 ### Training Process
-TODO
+While training a deep learning model there are a number of challenges one has to consider.
+
+#### Training Data Collection
+Without traing data we cannot train a model. Therefore, we undertook a number of experiments how to gather 
+enough data to train our model and ended up with writing a script, i.e. the [Code Fetcher](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/code-fetcher), that collects code from GitHub repositories via the GitHub API.
+
+#### Non-Representative Training Data
+Another challenge was to ensure that our model is getting trained on data that is representative of the real world. Consequently, we decided on only using training data from GitHub repositories filtered by most stars.
+
+#### Avoid Overfitting
+Our model gets useless if it does not generalize well from our training data to unseen data which is called overfitting. To address this issue, we ensured that the training data is not used for training more than once. By strictly separating the training data from the validation data, we further strive to avoid overfitting.
+
+For more detailed information about the training process, please see [here](./04-Training-Service)

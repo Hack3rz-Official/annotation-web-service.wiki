@@ -1,5 +1,5 @@
 ## Description
-Developing the Annotation WebService, a database is a critical part. It is used to store training data and trained models. In our application the Annotation Service, Prediction Service, and Training Service interact with the database. The following parts will help you to understand the architecture of the database and how it is used.
+Developing the Annotation WebService, a database is a critical part. It is used to store training data, i.e. annotations, and trained models. In our application the Annotation Service, Prediction Service, and Training Service interact with the database. The following parts will help you to understand the architecture of the database and how it is used.
 
 ## Technologies
 The following sections describe the technologies used for the Database and reasons for their usage.

@@ -6,23 +6,20 @@
 [Source Code for Prediction Service](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/prediction-service)
 
 ## Description
-The Prediction Service consists of two main files. The `app.py` file and the `tests.py` file. The service is embedded in the flask web frame work such as the other services in this project. Furthermore, it is containerised as an individual docker file. 
-
-The `app.py` respectively the function predict() checks for a request body (in .json format) and extracts the two variables `lang_name` and `tok_ids`. `lang_name` stores the name of the programming language as a string, whereas the array `tok_ids` stores all the token id's. These tokens were returned by the lexing function lying on the Annotation Service. The return value of the `predict()` is an array of `h_code_values`. These are the predicted classification of the SHModel and are responsible for the final colour of the returned source code to the end user. A model must be trained before the prediction function is called by an end-user. A newly invoked model, which has not been trained does not return anything meaningful. 
-
+The Prediction Service has been built on top of [UZH-ASE-AnnotationWS-BaseLearner](https://github.com/MEPalma/UZH-ASE-AnnotationWS-BaseLearner). It is mainly responsible for predicting `h_code_values`. These are predicted classifications of the `SHModel` and are used for coloring specific parts in the code. A model must be trained before the prediction function can be called. A newly invoked model, which has not been trained does not return anything meaningful. Therefore, the Prediction Service loads a model from the database which the Training Service has trained beforehand.
 
 ## Technologies
 The following sections describe the technologies used in the Prediction Service and reasons for their usage.
 
 ### Python 
-Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code the Training Service in Python. Secondly, with our choice on Python we strive to benefit from Python's access to powerful AI and machine learning (ML) libraries and frameworks, and large communities.
+Since the underlying UZH-ASE-AnnotationWS-BaseLearner is written in Python we also decided to code the Prediction Service in Python. Secondly, with our choice on Python we strive to benefit from Python's access to powerful AI and machine learning (ML) libraries and frameworks, and large communities.
 
 ### Flask
 When it comes to web development on Python, there are two frameworks that are widely used: Django and Flask. Django is older, more mature, and a little bit more popular. On GitHub, this framework has around 28k stars, 1.5k contributors, ~170 releases, and more than 11k forks. On StackOverflow, roughly 1.2% of questions asked in a given month are related to Django. Flask, although less popular, is not far behind. On GitHub, Flask has almost 30k stars, ~445 contributors, ~21 releases, and almost 10k forks. On StackOverflow, up to 0.2% of questions asked in a given month are related to Flask.
 
 Flask applications are known for being lightweight, mainly when compared to their Django counterparts. Flask developers call it a microframework, where micro means that the goal is to keep the core simple but extensible. It also has extensive documentation that address everything that developers need to start.
 
-Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Training Service's RESTful API.
+Being lightweight, easy to adopt, well-documented, and popular, we have selected Flask as our Framework for developing the Prediction Service's RESTful API.
 
 ### MongoEngine
 Being able to interact with the MongoDB, MongoEngine is used. MongoEngine is a Python library that acts as an Object Document Mapper. It was first released in 2015 as an open-source project and is built on top of PyMongo (official Python driver by MongoDB). MongoEngine allows to define a schema via classes for your document data. It will then map the documents into those classes and allows for any kind of manipulation. To interact with clearly defined objects documents convinced the team of MongoEngine over PyMongo (which returns mainly dictionaries).
@@ -37,7 +34,7 @@ The Training Service and Prediction Service are following the same structure. Bo
 | src/controller   |  A controller is responsible for responding to requests made against an API endpoint. Currently, we only have the prediction controller which handle the `api/v1/prediction` request. | 
 | src/models       |  The model files in here are NOT Syntax Highlighting Models but object-relational mappers (ORMs). They are part of the Repository Pattern and are used to bridge the conceptual gap between the world of objects and domain modeling and the world of databases and relational algebra. | 
 | src/repositories | Repositories in here are classes or components that encapsulate the logic required to access data sources. They centralize common data access functionality, providing better maintainability and decoupling the infrastructure or technology used to access databases from the domain model layer. They are part of the Repository Pattern and are used as the only channel to update the database. | 
-| src/services     | The core of the Prediction Service. In here the actual training process is orchestrated | 
+| src/services     | The core of the Prediction Service. In here the actual prediction process is managed | 
 | src/util         | Utility files like helper functions or files from the underlying UZH-ASE-AnnotationWS-BaseLearner | 
 | test             | The folder for unit or integration tests | 
 | app.py           | The entrypoint of the Flask application | 

@@ -1,4 +1,4 @@
-[Source Code](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/demo-frontend)
+[Source Code for Demo Frontend](https://github.com/Hack3rz-Official/annotation-web-service/tree/develop/demo-frontend)
 
 ![Overview](./aws_demo_frontend.png)
 
@@ -25,7 +25,7 @@ The folder structure is as follows.
 | src/composables   | Helper scripts and JS files that can be imported in components are in this folder                                                                                                                             | 
 | src/stores          | All the pinia stores can be found in here | 
 | src/main.js         | Entry point for the Vue application                                                                                              
-## Functionality
+## Functionalities
 
 ### Loading Files
 Files can be loaded in two seperate ways: The user can load source code files from public Github repositories via the "Load Repo Files" tab. We also provide predefined benchmark files (tab "Load Benchmark Files") that can be used for performance testing and allow the use of our application in offline-mode.
@@ -47,4 +47,4 @@ The activation of the "Performance Mode" will disable the rendering of the file 
 ![Detail](./demo_detail.png)
 
 ## Usage
-Upon starting the Docker containers, the Demo frontend is accessible at port :80 (e.g. `localhost:80`)
+Upon starting the Docker containers, the Demo frontend is accessible at port :80, e.g. http://localhost:80
