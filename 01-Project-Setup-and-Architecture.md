@@ -1,10 +1,3 @@
-## Introduction
-A syntax highlighting web service based on AI. It enables online vendors to efficiently provide better syntax highlighting for their users in a fast way. Its main advantage compared to existing syntax highlighting services is that it does not only work for correct and complete code but is also highly effective for incorrect or incomplete code.
-
-Currently, our Annotation WebService supports Python3, Java, and Kotlin.
-
-Please read the [project instructions](https://seal-uzh.notion.site/Annotation-WebService-b9621a3b1b5943cba21ede82d2fcbfe3) written by UZH for more details about all requirements and functionalities.
-
 ## General Overview
 The following illustration depicts the general architecture of our Annotation WebService. It consists of two main interaction flows namely the Syntax Highlighting Flow and the Training Flow. The Syntax Highlighting Flow consists of a request to the Annotation Service (green) and a subsequent request to the Prediction Service (orange). The Training Flow is independent of the Syntax Highlighting flow and is depicted in violet. 
 
