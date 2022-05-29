@@ -46,7 +46,7 @@ The folder structure is as follows.
 | test/mock            | The folder containing mock data for the tests                                                                                                                                                             | 
 
 ## API Endpoints
-For simplicity, we provide a Swagger OpenAPI documentation which can be seen here: xx. Switch then to Annotation Service
+For simplicity reasons we provide a Swagger OpenAPI documentation which can be accessed here: http://localhost:8082/. Make sure to select "Web API" in the top right dropdown. The specification for this service can be found in the [`openapi.json`](https://github.com/Hack3rz-Official/annotation-web-service/blob/develop/web-api/openapi.json) file. 
 
 ## Sources
 - https://nestjs.com
