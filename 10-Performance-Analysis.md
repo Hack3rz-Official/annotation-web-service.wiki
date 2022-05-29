@@ -1,4 +1,3 @@
-## Performance Analysis
 The processing speed and the throughput capacity of our service is of crucial importance in order to provide a useful and reliable service to our clients. We created a local analysis of our service's performance with benchmark files and averaged the results over multiple test runs. The hardware used for the performance analysis: MacBook Pro (2021), Apple M1 Pro chip, 16GB RAM.
 The results can be seen in the table below:
 
