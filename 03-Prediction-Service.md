@@ -37,7 +37,7 @@ The Training Service and Prediction Service are following the same structure. Bo
 | src/controller   |  A controller is responsible for responding to requests made against an API endpoint. Currently, we only have the prediction controller which handle the `api/v1/prediction` request. | 
 | src/models       |  The model files in here are NOT Syntax Highlighting Models but object-relational mappers (ORMs). They are part of the Repository Pattern and are used to bridge the conceptual gap between the world of objects and domain modeling and the world of databases and relational algebra. | 
 | src/repositories | Repositories in here are classes or components that encapsulate the logic required to access data sources. They centralize common data access functionality, providing better maintainability and decoupling the infrastructure or technology used to access databases from the domain model layer. They are part of the Repository Pattern and are used as the only channel to update the database. | 
-| src/services     | The core of the Training Service. In here the actual training process is orchestrated | 
+| src/services     | The core of the Prediction Service. In here the actual training process is orchestrated | 
 | src/util         | Utility files like helper functions or files from the underlying UZH-ASE-AnnotationWS-BaseLearner | 
 | test             | The folder for unit or integration tests | 
 | app.py           | The entrypoint of the Flask application | 
