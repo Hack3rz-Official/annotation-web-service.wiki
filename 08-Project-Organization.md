@@ -2,19 +2,22 @@ After the envisioning, we agreed upon the below depicted timeline. Overall, we s
 
 ![Screenshot 2022-05-24 at 16 56 34](https://user-images.githubusercontent.com/37104494/170067269-1b298aed-91e7-44ba-a6de-e5b69f759f1a.png)
 
-### Project planning
+### Project Planning
 
 As a team, we organized ourselves according to the widely known Scrum model (depicted below).
 
 ![Scrum](https://user-images.githubusercontent.com/37104494/170063971-617d418f-bdf5-4dac-a1e8-a5cfd78748ae.png)
 
-In addition to the classic _Sprint Planning_ and _Review_ (demo) meetings, we had _Stand-Up_ meetings where we updated each other about the current state of the user stories and seeked for help if needed. Depending on the progress during a sprint and the difficulty of the tasks, more meetings were scheduled to ensure a clean sprint finish. The Github _Projects_ were used as Kanban boards. 
+In addition to the classic _Sprint Planning_ and _Review_ (demo) meetings, we had _Stand-Up_ meetings where we updated each other about the current state of the user stories and seeked for help if needed. Depending on the progress during a sprint and the difficulty of the tasks, more meetings were scheduled to ensure a clean sprint finish. The Github _Projects_ were used as Kanban boards. Our GitHub boards can be found [here](https://github.com/orgs/Hack3rz-Official/projects).
 
-![Project Board](./project-board.png)
+<img width="1115" alt="image" src="https://user-images.githubusercontent.com/1773261/170892932-cc8d8d74-24e6-48fd-aa19-a2315127b963.png">
 
-Also, we generated meeting notes in Notion, which can be found [here](https://www.notion.so/witapp/Meeting-Notes-1b921b4894ee424ebe34ef99d8797341). All our meetings were held on Microsoft Teams.
+Additionally, we generated meeting notes in Notion, which can be found [here](https://www.notion.so/witapp/Meeting-Notes-1b921b4894ee424ebe34ef99d8797341). All our meetings were held on Microsoft Teams. The screenshot below shows an excerpt of our private Teams channel that we used to hold the meetings.
 
-### Version control
+<img width="1006" alt="image" src="https://user-images.githubusercontent.com/1773261/170892859-543aace3-d0fd-4659-ba20-ad811d7e636b.png">
+
+
+### Version Control
 
 We use GitHub for our code repositories, task- and issue-tracking, documentation, automated testing and planning as it offers a wide range of free features that we have access to with the GitHub Student Developer Pack. 
 
