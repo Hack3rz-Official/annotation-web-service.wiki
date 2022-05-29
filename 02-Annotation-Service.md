@@ -55,5 +55,16 @@ The service was containerized using a [`Dockerfile`](https://github.com/Hack3rz-
 ## API Endpoints
 For simplicity reasons we provide a Swagger OpenAPI documentation which can be accessed here: http://localhost:8082/. Make sure to select "annotation-service" in the top right dropdown. The specification for this service can be found in the [`openapi.json`](https://github.com/Hack3rz-Official/annotation-web-service/blob/develop/annotation-service/openapi.json) file. 
 
+```
+curl -X 'POST' \
+  'http://localhost:4000/api/v1/annotation' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "language": "JAVA",
+  "code": "public class Test { public void test() { System.out.println(\"Hello World\"); } }"
+}'
+```
+
 ## Sources
 - [New Features in Java 11, Baledung.com, July 9, 2021](https://www.baeldung.com/java-11-new-features)
