@@ -15,7 +15,7 @@ An annotation represents a syntax highlighting request made by a user. It is sto
 
 Since the annotation data is only consumed by the Training Service as training data, it is critical that we do not store the same training data twice which would affect a proper training. Therefore, we set a composite primary key consisting of the programming language together with the lexing tokens.
 
-```json
+```
 {
     "_id": {
         "language": "JAVA",
@@ -28,7 +28,7 @@ Since the annotation data is only consumed by the Training Service as training d
 ```
 
 After a successful training achieving a model with a higher accuracy, the Training Service will update the used training data with the following fields:
-```json
+```
 {
     ...
     "trainedTime" : ISODate("2022-05-16T10:30:15.885Z") # if used for training
@@ -41,7 +41,7 @@ After a successful training achieving a model with a higher accuracy, the Traini
 ### Models
 A model represents a trained Syntax Highlighting Model.
 
-```json
+```
 {
     "_id" : ObjectId("628227b78747b4a9b34b1a59"),
     "file" : ObjectId("628227b78747b4a9b34b1a57"),
