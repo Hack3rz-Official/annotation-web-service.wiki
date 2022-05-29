@@ -5,7 +5,7 @@ Developing the Annotation WebService, a database is a critical part. It is used 
 The following sections describe the technologies used for the Database and reasons for their usage.
 
 ### MongoDB 
-MongoDB is a NOSQL database which is known for its easy & simple control over stored data and the provision for both horizontal and vertical scaling. It gives the provision to developers to store data in the databases as per the actual requirement of the application. This type of facility can not be achieved by traditional RDBMS databases and thus the team decided to go for this lightweight option.
+MongoDB is a NOSQL database which is known for its easy & simple control over stored data and the provision for both horizontal and vertical scaling. It gives the provision to developers to store data in the databases as per the actual requirement of the application. This type of facility can not be achieved by traditional RDBMS databases and thus the team decided to go for this option. Furthermore, it provides convenient abstractions for storing large files in the database. In our use case the model files are quite small but we wanted to pick a solution that could eventually also handle much larger model files. 
 
 ## Collections
 For the Annotation WebService we use the following two different collections in our database.
